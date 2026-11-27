@@ -286,7 +286,7 @@ class MainWindow(tk.Tk, QuoteManagerUI):
     # ComboBox filters (dropdowns)
     #=================================================
     @staticmethod
-    def sort_key(folder_name):
+    def sort_key(folder_name: str) -> str:
         # sort folders ignoring case and diacritics
         return ''.join(
             c for c in unicodedata.normalize('NFD', folder_name)
@@ -522,6 +522,9 @@ class MainWindow(tk.Tk, QuoteManagerUI):
             self.set_quotes_counter('-')
             return
 
+        # remove leading and trailing whitespace before length check
+        query = query.strip()
+
         if len(query) < 3:
             self.log("Incorrect input. Please enter at least 3 characters.")
             return
@@ -755,7 +758,10 @@ class MainWindow(tk.Tk, QuoteManagerUI):
     # filter match for a book instance
     #=================================================
     @staticmethod
-    def _book_matches_filters(book, chosen_folder, chosen_author) -> bool:
+    def _book_matches_filters(book: Book,
+        chosen_folder: str,
+        chosen_author: str
+    ) -> bool:
         return (
             (chosen_folder == constants.ANY_FOLDER or book.folder == chosen_folder)
             and (chosen_author == constants.ANY_AUTHOR or book.author == chosen_author)

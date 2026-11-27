@@ -285,19 +285,20 @@ class MainWindow(tk.Tk, QuoteManagerUI):
     #=================================================
     # ComboBox filters (dropdowns)
     #=================================================
+    @staticmethod
+    def sort_key(folder_name):
+        # sort folders ignoring case and diacritics
+        return ''.join(
+            c for c in unicodedata.normalize('NFD', folder_name)
+            if unicodedata.category(c) != 'Mn'
+        ).lower()
+
     def _init_filters(self) -> None:
         self.filters.set_dropdowns_font(self.default_font)
 
-        # sort folders ignoring case and diacritical marks (accents).
         self.filters.set_folders_list(
             [constants.ANY_FOLDER] +
-            sorted(
-                self.collection.folders.keys(),
-                key=lambda s: ''.join(
-                    c for c in unicodedata.normalize('NFD', s)
-                    if unicodedata.category(c) != 'Mn'
-                ).lower()
-            )
+            sorted(self.collection.folders.keys(), key=self.sort_key)
         )
 
         self.filters.set_authors_list(

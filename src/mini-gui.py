@@ -515,6 +515,13 @@ class MainWindow(tk.Tk, QuoteManagerUI):
     #=================================================
     def _on_search(self, query: str) -> None:
         self.clear_text_output()
+
+        # special search: list all currently active, unread books
+        if query.strip().casefold() == constants.PROP_READING_NOW.casefold():
+            self.log_book_list(reading_now=True)
+            self.set_quotes_counter('-')
+            return
+
         if len(query) < 3:
             self.log("Incorrect input. Please enter at least 3 characters.")
             return
@@ -530,16 +537,23 @@ class MainWindow(tk.Tk, QuoteManagerUI):
             self.scroll_to_bottom()
         self.text_output.config(state="disabled")
 
-    def log_book_list(self) -> None:
+    def log_book_list(self, reading_now: bool = False) -> None:
 
-        matching_books = [
-            book for book in self.collection.books
-            if self._book_matches_filters(
-                book,
-                self.filters.selected_folder,
-                self.filters.selected_author
-            )
-        ]
+        # gather books matching either reading now or the selected filters
+        if reading_now:
+            matching_books = [
+                book for book in self.collection.books
+                if book.activity_time != 0 and not book.is_read
+            ]
+        else:
+            matching_books = [
+                book for book in self.collection.books
+                if self._book_matches_filters(
+                    book,
+                    self.filters.selected_folder,
+                    self.filters.selected_author
+                )
+            ]
 
         # print a summary header
         shown = len(matching_books)

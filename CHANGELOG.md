@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] – 2026-xx
 #### Added
+- "Reading now" search term to list currently active, unread books
 - Timer tracking and cancellation for "Print every quote" to ensure safe reset and cleanup
 
 #### Fixed

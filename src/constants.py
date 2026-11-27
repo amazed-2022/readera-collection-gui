@@ -95,5 +95,4 @@ PROPERTIES = [
             PROP_READING_NOW,
             PROP_FINISHED_LIST,
             PROP_READ_DURATION,
-
         ]

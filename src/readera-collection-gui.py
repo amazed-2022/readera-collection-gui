@@ -623,7 +623,8 @@ class MainWindow(QMainWindow):
         else:
             duration_str = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%Y %b.%d')}"
 
-        pages_per_day = int((book.pages_count / elapsed_days) + 0.5) if elapsed_days > 0 else 0
+        reading_pages = book.content_end_page or book.pages_count
+        pages_per_day = int((reading_pages / elapsed_days) + 0.5) if elapsed_days > 0 else 0
 
         # return tuple
         return duration_str, pages_per_day

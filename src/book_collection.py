@@ -34,6 +34,7 @@ class Book:
         self.published_date: int = 0
         self.file_modified_date: datetime = datetime.fromtimestamp(0)
         self.have_read_date: datetime = datetime.fromtimestamp(0)
+        self.content_end_page: int = 0
         self.activity_time: int = 0
         self.quotes_per_page: float = 0.0
         self.quotes: list[Quote] = []
@@ -141,17 +142,17 @@ class BookCollection:
             return error
 
         try:
-            colls = self._load_json("colls.json")
+            collections = self._load_json("colls.json")
         except FileNotFoundError:
             self.warnings.append(
                 "Folders file (colls.json) not found, books will be left unassigned."
             )
-            colls = []
+            collections = []
         except json.JSONDecodeError as error:
             return error
 
         # get the folders dictionary, each value will be a set of book IDs
-        for coll in colls:
+        for coll in collections:
             self.folders[coll['data']['coll_title']] = set(coll['docs'])
 
         for doc in data:
@@ -199,13 +200,21 @@ class BookCollection:
                 # get goodreads data if available
                 try:
                     review_note: str = doc['reviews'][0]['note_body']
-                    this_book.published_date = int(review_note.split(';')[0].strip())
-                    this_book.rating = float(review_note.split(';')[1].strip())
-                    this_book.ratings_count = float(review_note.split(';')[2].strip().replace('k', '.'))
+                    review_data = [item.strip() for item in review_note.split(';')]
+
+                    this_book.published_date = int(review_data[0])
+                    this_book.rating = float(review_data[1])
+                    this_book.ratings_count = float(review_data[2].replace('k', '.'))
+
+                    for item in review_data[3:]:
+                        if item.startswith("cep:"):
+                            this_book.content_end_page = int(item[4:])
+
                 except (KeyError, ValueError, IndexError, TypeError, AttributeError):
                     this_book.published_date = 0
                     this_book.rating = 0.0
                     this_book.ratings_count = 0.0
+                    this_book.content_end_page = 0
 
                 # get the citations
                 if len(doc['citations']) > 0:

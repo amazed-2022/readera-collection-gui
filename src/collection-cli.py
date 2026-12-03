@@ -539,9 +539,12 @@ while True:
                             else:
                                 dt_string = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%Y %b.%d')}"
 
+                            reading_pages = book.content_end_page or book.pages_count
+                            reading_speed = int((reading_pages / elapsed_days) + 0.5)
+
                             print(f"  -->  {dt_string}{' ' * (25-len(dt_string))}  /  "
                                   f"{book.title}{' ' * (62-len(book.title))}"
-                                  f"/ {book.pages_count:4d} pages  /  {int((book.pages_count / elapsed_days)+0.5):2d} / day")
+                                  f"/ {reading_pages:4d} pages  /  {reading_speed:2d} / day")
 
                     elif book_property == "publish date":
                         date_data = f"{book.published_date:4d}" if book.published_date else " N/A"

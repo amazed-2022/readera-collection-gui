@@ -2,7 +2,6 @@
 # IMPORT
 #=================================================
 import book_utils
-import datetime
 import os
 import random
 import subprocess
@@ -511,40 +510,8 @@ while True:
                                 print(f"  -->  {book.published_date}  /  {book.title}")
 
                     elif book_property == "read duration":
-                        started_after_limit = (
-                            book.first_q_timestamp > constants.START_DATE_FOR_READ_LIST
-                        )
-
-                        took_more_than_day = (
-                            (book.last_q_timestamp - book.first_q_timestamp)
-                            > constants.ONE_DAY_IN_SECONDS
-                        )
-
-                        not_excluded = (
-                            book.title not in constants.EXCLUDED_TITLES_FROM_READ_DURATION
-                        )
-
-                        is_finished = book.is_read
-
-                        if (
-                            started_after_limit
-                            and took_more_than_day
-                            and not_excluded
-                            and is_finished
-                        ):
-                            dt_first = datetime.datetime.fromtimestamp(book.first_q_timestamp)
-                            elapsed_days = (book.have_read_date - dt_first).days + 1
-                            if dt_first.year == book.have_read_date.year:
-                                dt_string = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%b.%d')}"
-                            else:
-                                dt_string = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%Y %b.%d')}"
-
-                            reading_pages = book.content_end_page or book.pages_count
-                            reading_speed = int((reading_pages / elapsed_days) + 0.5)
-
-                            print(f"  -->  {dt_string}{' ' * (25-len(dt_string))}  /  "
-                                  f"{book.title}{' ' * (62-len(book.title))}"
-                                  f"/ {reading_pages:4d} pages  /  {reading_speed:2d} / day")
+                        if (book_utils.qualifies_for_read_duration(book)):
+                            print(book_utils.format_duration_line(book))
 
                     elif book_property == "publish date":
                         date_data = f"{book.published_date:4d}" if book.published_date else " N/A"

@@ -518,7 +518,13 @@ class MainWindow(tk.Tk, QuoteManagerUI):
 
         # special search: list all currently active, unread books
         if query.strip().casefold() == constants.PROP_READING_NOW.casefold():
-            self.log_book_list(reading_now=True)
+            self.log_book_list(constants.PROP_READING_NOW)
+            self.set_quotes_counter('-')
+            return
+
+        # special search: list read durations
+        if query.strip().casefold() == constants.PROP_READ_DURATION.casefold():
+            self.log_book_list(constants.PROP_READ_DURATION)
             self.set_quotes_counter('-')
             return
 
@@ -540,28 +546,53 @@ class MainWindow(tk.Tk, QuoteManagerUI):
             self.scroll_to_bottom()
         self.text_output.config(state="disabled")
 
-    def log_book_list(self, reading_now: bool = False) -> None:
+    def get_books_for_list(self, list_mode: str = "") -> list[Book]:
 
-        # gather books matching either reading now or the selected filters
-        if reading_now:
-            matching_books = [
-                book for book in self.collection.books
+        books = self.collection.books
+
+        # check special list modess
+        if list_mode == constants.PROP_READING_NOW:
+            return [
+                book for book in books
                 if book.activity_time != 0 and not book.is_read
             ]
-        else:
+
+        if list_mode == constants.PROP_READ_DURATION:
             matching_books = [
-                book for book in self.collection.books
-                if self._book_matches_filters(
-                    book,
-                    self.filters.selected_folder,
-                    self.filters.selected_author
-                )
+                    book for book in books
+                    if book_utils.qualifies_for_read_duration(book)
             ]
+
+            return sorted(
+                matching_books,
+                key=lambda b: b.first_q_timestamp,
+                reverse=True
+            )
+
+        # simply return books matching selected filters
+        return [
+            book for book in books
+            if self._book_matches_filters(
+                book,
+                self.filters.selected_folder,
+                self.filters.selected_author
+            )
+        ]
+
+    def log_book_list(self, list_mode: str = "") -> None:
+
+        matching_books = self.get_books_for_list(list_mode)
 
         # print a summary header
         shown = len(matching_books)
         total = len(self.collection.books)
         self.log(f"Book list ({shown} of {total}):\n")
+
+        # this is a special case
+        if list_mode == constants.PROP_READ_DURATION:
+            for book in matching_books:
+                self.log(book_utils.format_duration_line(book))
+            return
 
         self.text_output.config(state="normal")
         for book in matching_books:

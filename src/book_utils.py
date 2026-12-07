@@ -1,6 +1,7 @@
 #=================================================
 # IMPORT
 #=================================================
+import datetime
 import random
 import re
 
@@ -218,6 +219,33 @@ def format_search_results_text(
                 add_blank_line(output, 3)
 
     return "\n".join(output)
+
+#=================================================
+# functions for read duration
+#=================================================
+def qualifies_for_read_duration(book) -> bool:
+    return (
+        book.first_q_timestamp > constants.START_DATE_FOR_READ_LIST
+        and (book.last_q_timestamp - book.first_q_timestamp)
+        > constants.ONE_DAY_IN_SECONDS
+        and book.title not in constants.EXCLUDED_TITLES_FROM_READ_DURATION
+        and book.is_read
+    )
+
+def format_duration_line(book) -> str:
+    dt_first = datetime.datetime.fromtimestamp(book.first_q_timestamp)
+    elapsed_days = (book.have_read_date - dt_first).days + 1
+    if dt_first.year == book.have_read_date.year:
+        dt_string = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%b.%d')}"
+    else:
+        dt_string = f"{dt_first.strftime('%Y %b.%d')} - {book.have_read_date.strftime('%Y %b.%d')}"
+
+    reading_pages = book.content_end_page or book.pages_count
+    reading_speed = int((reading_pages / elapsed_days) + 0.5)
+
+    return(f"  -->  {dt_string}{' ' * (25-len(dt_string))}  /  "
+           f"{book.title}{' ' * (62-len(book.title))}"
+           f"/ {reading_pages:4d} pages  /  {reading_speed:2d} / day")
 
 #=================================================
 # functions for print_quote_distribution

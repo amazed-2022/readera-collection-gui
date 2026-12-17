@@ -203,8 +203,9 @@ def format_search_results_text(
 
         for i, (book_title, quotes) in enumerate(matches["quotes"].items()):
             if show_headers:
-                output.append(book_title)
-                output.append("-" * len(book_title))
+                book_header = f"{book_title} ({len(quotes)})"
+                output.append(book_header)
+                output.append("-" * len(book_header))
 
             for j, q in enumerate(quotes):
                 # highlight matches if enabled

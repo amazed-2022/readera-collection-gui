@@ -176,7 +176,7 @@ def format_search_results_text(
 
     # title matches
     if show_headers and matches["titles"]:
-        header = "Title matches"
+        header = f"Title matches ({len(matches['titles'])})"
         output.append(header)
         output.append("-" * len(header))
         add_blank_line(output)
@@ -192,7 +192,8 @@ def format_search_results_text(
     if matches["quotes"]:
 
         if show_headers:
-            header = "Quote matches"
+            quote_count = sum(len(quotes) for quotes in matches["quotes"].values())
+            header = f"Quote matches ({quote_count})"
             output.append(header)
             output.append("-" * len(header))
             add_blank_line(output)

@@ -212,7 +212,9 @@ def format_search_results_text(
                 if pattern and highlight_match:
                     q = pattern.sub(query.upper(), q)
 
-                output.append(q)
+                # prefix each quote with its match number
+                output.append(f"({j + 1}) {q}")
+
                 # don't add double-spacing after last quote
                 if j != len(matches["quotes"][book_title]) - 1:
                     add_blank_line(output, 2)

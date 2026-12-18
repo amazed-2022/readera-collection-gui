@@ -54,8 +54,8 @@ EXCLUDED_TITLES_FROM_READ_DATE = {
 #=================================================
 # exception can be added to alter finished date
 #=================================================
-# 2026-01-01 12:00:00
-DEFAULT_DATE_FOR_READ_DATE = 1767265200
+# 2024-01-09 00:00:00
+DEFAULT_DATE_FOR_READ_DATE = 1704758400
 # 2026-01-01 12:00:00
 EXCEPTION_DATE_FOR_READ_DATE = 1767265200
 EXCEPTION_TITLES_FOR_READ_DATE = {

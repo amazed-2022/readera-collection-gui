@@ -176,13 +176,16 @@ class BookCollection:
 
                 # store additional data
                 this_book.file_id = doc['uri']
-                this_book.author = doc['data'].get('user_authors') or doc['data'].get('doc_authors')
+                # fall back to a placeholder when the author is missing or blank
+                raw_author = doc['data'].get('user_authors') or doc['data'].get('doc_authors')
+                this_book.author = (raw_author or "").strip() or "Unknown author"
                 this_book.annotation = doc['data'].get('doc_annotation', "")
 
                 # store file date as a date object, activity time as a simple timestamp
-                aux_date: datetime = datetime.fromtimestamp(doc['data'].get('file_modified_time') / 1000)
+                modified_ms: int = doc['data'].get('file_modified_time') or 0
+                aux_date: datetime = datetime.fromtimestamp(modified_ms / 1000)
                 this_book.file_modified_date = aux_date
-                this_book.activity_time = doc['data'].get('doc_activity_time')
+                this_book.activity_time = doc['data'].get('doc_activity_time') or 0
 
                 # get the folder, if available
                 this_book.folder = "unassigned"
@@ -236,8 +239,9 @@ class BookCollection:
                         this_book.quotes_per_page = round(this_book.total_quotes / this_book.pages_count, 2)
 
                 # check if current doc was finished or not
-                read_at_timestamp: float = doc['data'].get('doc_have_read_time') / 1000
-                if doc['data'].get('doc_have_read_time') != 0:
+                read_at_ms: int = doc['data'].get('doc_have_read_time') or 0
+                read_at_timestamp: float = read_at_ms / 1000
+                if read_at_ms != 0:
                     if this_book.title in constants.EXCEPTION_TITLES_FOR_READ_DATE:
                         aux_date = datetime.fromtimestamp(constants.EXCEPTION_DATE_FOR_READ_DATE)
                     elif ((this_book.last_q_timestamp - this_book.first_q_timestamp) > constants.ONE_DAY_IN_SECONDS and

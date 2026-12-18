@@ -8,7 +8,9 @@ All notable changes to this project will be documented in this file.
 - Timer tracking and cancellation for "Print every quote" to ensure safe reset and cleanup
 
 #### Fixed
-- 
+- Prevent crash on missing author, read time or modified time
+
+---
 
 ## [3.0.0] – 2026-10
 #### Added

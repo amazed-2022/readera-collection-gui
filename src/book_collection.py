@@ -113,6 +113,7 @@ class BookCollection:
         # The Collection is stored as an instance attribute
         self.books: list[Book] = []
         self.books_by_title: dict[str, Book] = {}
+        self.books_by_read_year: dict[int, list[Book]] = {}
         self.authors_with_quotes: list[str] = []
         self.folders: dict[str, set] = {}
         self.warnings: list[str] = []
@@ -132,6 +133,7 @@ class BookCollection:
         # reset state
         self.books = []
         self.books_by_title = {}
+        self.books_by_read_year = {}
         self.authors_with_quotes = []
         self.folders = {}
 
@@ -254,13 +256,19 @@ class BookCollection:
                 # add the constructed date
                 this_book.have_read_date = aux_date
 
+
         # alphabetical order by title
         self.books.sort(key=lambda bk: bk.title)
 
-        # gather books into a dictionary and authors into a set
+        # gather books into dictionaries and authors into a set
         authors_set = set()
         for book in self.books:
             self.books_by_title[book.title] = book
+
+            # group books by read year, excluding unread books
+            if book.have_read_date != datetime.fromtimestamp(0):
+                self.books_by_read_year.setdefault(book.have_read_date.year, []).append(book)
+
             if book.total_quotes > 0:
                 authors_set.add(book.author)
 

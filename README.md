@@ -3,7 +3,7 @@
 An unofficial Python tool for loading and exploring books and quotations from ReadEra backup files.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b78d63e8-79dc-4fab-a2e7-af19e01e30d7" width="500" alt="ReadEra Collection Mini GUI" />
+  <img src="https://github.com/user-attachments/assets/0d1b329f-b6b2-42ea-9dcd-2a41cbda3fd8" width="500" alt="ReadEra Collection Mini GUI" />
 </p>
 
 <p align="center">

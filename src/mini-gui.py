@@ -264,9 +264,9 @@ class MainWindow(tk.Tk, QuoteManagerUI):
         self.logo_frame = ttk.Frame(self.header_frame)
 
         # grid and configure header frame
-        self.filters.grid(row=0, column=0, sticky="ew", padx=(25, 0))
+        self.filters.grid(row=0, column=0, rowspan=2, sticky="ew", padx=(25, 0))
         self.logo_frame.grid(row=0, column=1, sticky="ew", padx=0)
-        self.q_counter_frame.grid(row=0, column=2)
+        self.q_counter_frame.grid(row=1, column=1)
         self.header_frame.columnconfigure(0, weight=15)
         self.header_frame.columnconfigure(1, weight=10)
         self.header_frame.columnconfigure(2, weight=0)
@@ -374,7 +374,7 @@ class MainWindow(tk.Tk, QuoteManagerUI):
         # create labels for quotes remaining counter
         q_counter_title = ttk.Label(
             self.q_counter_frame,
-            text="Quotes\nremaining",
+            text="Quotes remaining:",
             font=self.default_font,
             justify="center"
         )
@@ -386,8 +386,8 @@ class MainWindow(tk.Tk, QuoteManagerUI):
             anchor="center",
             relief="sunken"
         )
-        q_counter_title.grid(row=0, column=0, padx=(0,25), pady=(0,5))
-        q_counter_value.grid(row=1, column=0, padx=(0,25), pady=(0,5))
+        q_counter_title.grid(row=0, column=0, padx=(0,10), pady=(0,10))
+        q_counter_value.grid(row=0, column=1, pady=(0,10))
 
     #=================================================
     # text output

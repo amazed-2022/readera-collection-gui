@@ -159,8 +159,9 @@ class BookCollection:
 
         for doc in data:
             if doc['data']['doc_active'] == 1:
-                # remove leading non-letter characters
-                book_title: str = re.sub(r"^[^a-zA-Z]+", "", doc['data']['doc_file_name_title'])
+                raw_title: str = doc['data']['doc_file_name_title']
+                # remove leading digits, punctuation and spaces, but keep any letter (incl. accented)
+                book_title: str = re.sub(r"^[\W\d_]+", "", raw_title) or raw_title
 
                 # handle renamed books, book_title is the default return
                 book_title = constants.BOOK_RENAME_DICTIONARY.get(book_title, book_title)

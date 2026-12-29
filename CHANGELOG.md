@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 
 #### Fixed
 - Prevent crash on missing author, read time or modified time
+- Several small bug fixes
 
 ---
 

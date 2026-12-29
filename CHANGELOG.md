@@ -21,7 +21,7 @@ All notable changes to this project will be documented in this file.
 - Several small bug fixes
 
 #### Breaking Changes
-- ReadEra export must now include the new JSON backup files (`docs_1.json`, `colls.json`)
+- ReadEra export must now include `docs_1.json`; `colls.json` is needed for folder data
 
 ---
 

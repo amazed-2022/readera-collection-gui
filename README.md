@@ -36,22 +36,25 @@ An unofficial Python tool for loading and exploring books and quotations from Re
 <hr>
 
 ## Introduction
-This project is not affiliated with, endorsed by, or connected to ReadEra or its developers, this tool exists solely to help users work with their own exported data outside the app.
+This project is not affiliated with, endorsed by, or connected to ReadEra or its developers. This tool exists solely to help users work with their own exported data outside the app.
 
 **ReadEra is an excellent Android reading application.
 If you enjoy using it, please consider supporting the developers by purchasing the Premium version of the official app.**
 
 ---
 ## Installation
-1. **Install PySide6** (only required for the PySide GUI): `pip install PySide6`
-2. **Create a backup file** in the ReadEra app (Settings → Backup & Restore)
-3. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
-4. **Extract the `.bak` file into a folder**  
-   (`docs_1.json` and `colls.json` are needed; other files can be deleted)
-5. **Place the project Python files** in the same folder as the exported `json` files
-6. **Run one of the following:**
+1. **Install Python 3.10 or newer**
+2. **Install PySide6** (only required for the PySide GUI): `pip install PySide6`
+3. **Create a backup file** in the ReadEra app (Settings → Backup & Restore)
+4. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
+5. **Extract the `.bak` file into a folder**  
+   (`docs_1.json` is required, `colls.json` is needed for folders; other files can be deleted)
+6. **Place the project Python files** in the same folder as the exported `json` files
+7. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
+8. **Run one of the following:**
     - `mini-gui.py` (lightweight Tkinter version)
     - `readera-collection-gui.py` (full version)
+    - `collection-cli.py` (command line version, Windows only)
 
   
 ## Usage
@@ -65,9 +68,12 @@ For the best experience with any of the available tools, the following should be
   
   <img width="511" height="193" alt="kép" src="https://github.com/user-attachments/assets/d945ae8d-08a1-4ea7-acf7-fc10dbcbf1fc" />
 - Books should include a text-based **Review** in the _About Document_ page, containing the following data **separated by semicolons**:  
- `publish date`;`rating`;`ratings count`;
+  `publish year`;`rating`;`ratings count`;
 
-  <img width="496" height="158" alt="kép" src="https://github.com/user-attachments/assets/265f1679-7e73-4a65-b8bc-48492c609600" />
+  <img width="496" height="158" alt="Example review in ReadEra" src="https://github.com/user-attachments/assets/265f1679-7e73-4a65-b8bc-48492c609600" />
+
+  - `ratings count` is in thousands, with `k` as the decimal point (`104k1` = 104,100 ratings)
+  - Optional: add `cep:350` at the end to set the last content page (used for calculating pages per day)
   
   ([goodreads](https://www.goodreads.com/) can be used for info)
 
@@ -80,11 +86,12 @@ Designed for quick, distraction-free usage.
 - Shows remaining quotes counter in the header
 - Provides basic functionality only:  
   - Random quote
-  - Delay author (checkbutton)
+  - Delay source (checkbutton)
   - Print every quote from a selected book
   - Search
   - Clear output
   - Reset state
+- Some features are left for the curious to discover, so feel free to click around 🥚
 
 <p align="center">
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/d5717752-43ac-4b1c-8595-8c87cf600b99" />
@@ -95,12 +102,12 @@ Designed for quick, distraction-free usage.
 Designed for full exploration and analysis.
 - Full-featured GUI built with `PySide6`
 - Print quotes of any length or only short quotes using corresponding buttons  
-  (Use "delay author" toggle button to delay author display for each quote)
+  (Use "delay source" toggle button to delay author display for each quote)
 - Print all quotes from a selected book
 - View quote distribution for a book (length/page mapping)
 - View statistics
 - Search within quote text
-- Display books sorted by selected properties
+- Display book lists (all books, reading now, finished, read duration), sortable by column
 
 <p align="center">
 <img width="800" alt="kép" src="https://github.com/user-attachments/assets/7eaa9cef-f822-4603-b012-b60aa07a4d90" />

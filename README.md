@@ -50,6 +50,8 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 3. **Extract the `.bak` file into a folder**  
    (`docs_1.json` is required, `colls.json` is needed for folders; other files can be deleted)
 
+**Just want to try it?** Use the two `json` files from the [`sample`](sample) folder instead of your own backup.
+
 ### 2. Start the app
 
 #### Option A: Windows `.exe` (no Python needed)
@@ -64,7 +66,8 @@ The `.exe` uses the default settings and does not include the command line versi
 #### Option B: Python
 1. **Install Python 3.10 or newer**
 2. **Install PySide6** (only required for the full GUI): `pip install PySide6`
-3. **Place the project Python files** (from the `src` folder) in the same folder as the exported `json` files
+3. **Place the project Python files** (from the `src` folder) in the same folder as the exported `json` files  
+   (not needed with `launcher.py`, where you can choose the folder)
 4. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
 5. **Run one of the following:**
     - `launcher.py` (start window to choose a GUI)

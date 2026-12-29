@@ -48,9 +48,9 @@ class FilterPanel(ttk.Frame):
         self.book_label = ttk.Label(self, text="BOOK", font=label_font)
         self.search_label = ttk.Label(self, text="SEARCH", font=label_font)
 
-        self.folders_dropdown = ttk.Combobox(self)
-        self.authors_dropdown = ttk.Combobox(self)
-        self.books_dropdown = ttk.Combobox(self)
+        self.folders_dropdown = ttk.Combobox(self, state="readonly")
+        self.authors_dropdown = ttk.Combobox(self, state="readonly")
+        self.books_dropdown = ttk.Combobox(self, state="readonly")
         self.search_entry = ttk.Entry(self, textvariable=self.search_var)
         self.search_entry.bind("<FocusIn>", self.clear_search_hint)
 

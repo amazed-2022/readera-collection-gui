@@ -879,7 +879,7 @@ class MainWindow(QMainWindow):
 #=================================================
 # MAIN
 #=================================================
-if __name__ == "__main__":
+def main() -> None:
     The_Collection = BookCollection()
     error = The_Collection.build_the_collection()
     app = QApplication(sys.argv)
@@ -890,3 +890,6 @@ if __name__ == "__main__":
         for warning in The_Collection.warnings:
             window.log(f"Warning: {warning}\n")
     sys.exit(app.exec())
+
+if __name__ == "__main__":
+    main()

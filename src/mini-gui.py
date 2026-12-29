@@ -867,7 +867,7 @@ class MainWindow(tk.Tk, QuoteManagerUI):
 #=================================================
 # MAIN
 #=================================================
-if __name__ == "__main__":
+def main() -> None:
     print("mini-gui is running...")
     The_Collection = BookCollection()
     error = The_Collection.build_the_collection()
@@ -883,3 +883,6 @@ if __name__ == "__main__":
             f" quotes from {len(window.filtered_books)} books.\n\n"
         )
     window.mainloop()
+
+if __name__ == "__main__":
+    main()

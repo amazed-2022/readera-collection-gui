@@ -43,15 +43,30 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 
 ---
 ## Installation
-1. **Install Python 3.10 or newer**
-2. **Install PySide6** (only required for the PySide GUI): `pip install PySide6`
-3. **Create a backup file** in the ReadEra app (Settings → Backup & Restore)
-4. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
-5. **Extract the `.bak` file into a folder**  
+
+### 1. Export your data
+1. **Create a backup file** in the ReadEra app (Settings → Backup & Restore)
+2. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
+3. **Extract the `.bak` file into a folder**  
    (`docs_1.json` is required, `colls.json` is needed for folders; other files can be deleted)
-6. **Place the project Python files** in the same folder as the exported `json` files
-7. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
-8. **Run one of the following:**
+
+### 2. Start the app
+
+#### Option A: Windows `.exe` (no Python needed)
+1. **Download** `readera-collection.exe` from the [latest release](../../releases/latest)
+2. **Place it** in the same folder as the exported `json` files
+3. **Run it** and choose the mini or full GUI
+
+Windows may show a warning because the file is not signed. Click _More info → Run anyway_ to start it.  
+The `.exe` uses the default settings and does not include the command line version.
+
+#### Option B: Python
+1. **Install Python 3.10 or newer**
+2. **Install PySide6** (only required for the full GUI): `pip install PySide6`
+3. **Place the project Python files** (from the `src` folder) in the same folder as the exported `json` files
+4. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
+5. **Run one of the following:**
+    - `launcher.py` (start window to choose a GUI)
     - `mini-gui.py` (lightweight Tkinter version)
     - `readera-collection-gui.py` (full version)
     - `collection-cli.py` (command line version, Windows only)

@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ## [3.0.0] – 2026-12
 #### Added
+- Windows `.exe` with a start window to choose between the mini and full GUI (no Python needed)
 - Handling for missing folder data, books are left unassigned when the folders backup is unavailable
 - GUI warnings for non-critical collection issues
 - "Reading now" and "Read duration" search terms to list books like CLI (`mini-gui`)

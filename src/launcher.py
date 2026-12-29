@@ -14,7 +14,7 @@ from tkinter import filedialog, messagebox, ttk
 #=================================================
 # button text -> module name (file name without .py)
 APPS = {
-    "mini gui": "mini-gui",
+    "mini-gui": "mini-gui",
     "Full GUI": "readera-collection-gui",
 }
 MAX_PATH_CHARS = 40
@@ -83,7 +83,7 @@ def choose_app() -> str | None:
         frame,
         text="Choose the folder of docs_1.json...",
         command=browse
-    ).grid(row=3, column=0, columnspan=len(APPS))
+    ).grid(row=3, column=0, columnspan=len(APPS), ipadx=10, ipady=4)
     update_folder_label()
 
     # center the window

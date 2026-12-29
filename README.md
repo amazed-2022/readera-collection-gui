@@ -56,7 +56,7 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 1. **Download** `readera-collection.exe` from the [latest release](../../releases/latest)
 2. **Run it** and choose the folder of `docs_1.json`  
    (not needed if the `.exe` is in the same folder)
-3. **Select** _mini gui_ or _Full GUI_
+3. **Select** _mini-gui_ or _Full GUI_
 
 Windows may show a warning because the file is not signed. Click _More info → Run anyway_ to start it.  
 The `.exe` uses the default settings and does not include the command line version.

@@ -2,25 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] – 2026-xx
-#### Added
-- "Reading now" and "Read duration" search terms to list books like CLI (`mini-gui`)
-- Timer tracking and cancellation for "Print every quote" to ensure safe reset and cleanup
+## [Unreleased]
 
-#### Fixed
-- Prevent crash on missing author, read time or modified time
-- Several small bug fixes
 
----
-
-## [3.0.0] – 2026-10
+## [3.0.0] – 2026-12
 #### Added
 - Handling for missing folder data, books are left unassigned when the folders backup is unavailable
 - GUI warnings for non-critical collection issues
+- "Reading now" and "Read duration" search terms to list books like CLI (`mini-gui`)
+- Timer tracking and cancellation for "Print every quote" to ensure safe reset and cleanup
 
 #### Changed
 - Updated JSON handling to support the new format used by ReadEra backup files  
   (book data and folder data are now stored in separate JSON files)
+
+#### Fixed
+- Prevent crash on missing author, read time or modified time
+- Several small bug fixes
 
 #### Breaking Changes
 - ReadEra export must now include the new JSON backup files (`docs_1.json`, `colls.json`)

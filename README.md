@@ -53,17 +53,21 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 **Just want to try it?** Use the two `json` files from the [`sample`](sample) folder instead of your own backup.
 
 ### 2. Start the app
+Choose **one** of the two options below.
 
-#### Option A: Windows `.exe` (no Python needed)
+### Option A: Windows `.exe` (no Python needed)
 1. **Download** `readera-collection.exe` from the [latest release](../../releases/latest)
 2. **Run it** and choose the folder of `docs_1.json`  
    (not needed if the `.exe` is in the same folder)
 3. **Select** _mini-gui_ or _Full GUI_
 
+<img width="357" alt="Launcher window" src="https://github.com/user-attachments/assets/9c720f96-3178-42d6-8273-0dddd60c8f4c" />
+
+
 Windows may show a warning because the file is not signed. Click _More info → Run anyway_ to start it.  
 The `.exe` uses the default settings and does not include the command line version.
 
-#### Option B: Python
+### Option B: Python
 1. **Install Python 3.10 or newer**
 2. **Install PySide6** (only required for the full GUI): `pip install PySide6`
 3. **Place the project Python files** (from the `src` folder) in the same folder as the exported `json` files  

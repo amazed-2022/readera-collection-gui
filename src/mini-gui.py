@@ -213,8 +213,8 @@ class MainWindow(tk.Tk, QuoteManagerUI):
     def _init_window(self) -> None:
         self.title("mini-gui")
 
-        # add icon if available
-        icon_path = "media/icon.png"
+        # look next to this file, not in the current folder
+        icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "icon.png")
         if os.path.exists(icon_path):
             try:
                 self.icon_img = tk.PhotoImage(file=icon_path)

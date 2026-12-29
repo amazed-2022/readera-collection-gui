@@ -49,7 +49,7 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 4. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
 5. **Extract the `.bak` file into a folder**  
    (`docs_1.json` is required, `colls.json` is needed for folders; other files can be deleted)
-6. **Place the project Python files** in the same folder as the exported `json` files
+6. **Place the project Python files** (from the `src` folder) in the same folder as the exported `json` files
 7. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
 8. **Run one of the following:**
     - `mini-gui.py` (lightweight Tkinter version)

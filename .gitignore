@@ -1,6 +1,10 @@
 *.json
+!sample/*.json
 /src/__pycache__
 src/constants_local.py
 src/__build.txt
+src/build/
+src/dist/
+*.spec
 *.zip
 *.txt

@@ -193,6 +193,7 @@ class MainWindow(QMainWindow):
         # the folder/author choice event triggers the authors and book lists update
         self.folders_dropdown.currentIndexChanged.connect(self.on_folder_or_author_change)
         self.authors_dropdown.currentIndexChanged.connect(self.on_folder_or_author_change)
+        self.books_dropdown.currentIndexChanged.connect(self.on_book_change)
         self.delay_source_toggle.toggled.connect(self.quote_manager.on_delay_source_toggle)
 
         # use lambda to defer immediate execution when an argument is passed
@@ -415,6 +416,13 @@ class MainWindow(QMainWindow):
         self.books_dropdown.clear()
         self.books_dropdown.addItems(self.filtered_books)
         self.books_dropdown.setCurrentIndex(0)
+
+    # =================================================
+    # FUNCTION: book dropdown change
+    # =================================================
+    def on_book_change(self):
+        # book name should be printed before the first quote
+        self.quote_manager.book_header_printed = False
 
     #=================================================
     # FUNCTION: adjust buttons function

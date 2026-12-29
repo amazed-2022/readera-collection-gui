@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] – 2026-xx
 #### Added
-- "Reading now" and "Read duration" search terms to list books like CLI
+- "Reading now" and "Read duration" search terms to list books like CLI (`mini-gui`)
 - Timer tracking and cancellation for "Print every quote" to ensure safe reset and cleanup
 
 #### Fixed

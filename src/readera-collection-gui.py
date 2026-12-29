@@ -847,7 +847,7 @@ class MainWindow(QMainWindow):
                         match_in_book = True
                     self.log('\n')
                     self.highlight(quote.text, str_to_search, fmt_normal, fmt_match)
-                    counter += len(re.findall(str_to_search, quote_text))
+                    counter += quote_text.count(str_to_search)
 
         # print result summary
         result = f"\nMatched {counter} time{'s' if counter != 1 else ''}."

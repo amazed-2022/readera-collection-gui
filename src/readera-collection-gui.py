@@ -526,21 +526,22 @@ class MainWindow(QMainWindow):
         return prop if ok else None
 
     @staticmethod
-    def _build_headers(book_property):
+    def _build_headers(book_property: str) -> tuple[list[str], list[int]]:
+        is_duration = book_property == constants.PROP_READ_DURATION
         headers = [
-            "" if book_property != constants.PROP_READ_DURATION else "Read duration",
-            "" if book_property != constants.PROP_READ_DURATION else "Pages / day",
+            "" if is_duration else "Read duration",
+            "" if is_duration else "Pages / day",
             "Author",
             "Title",
             "Year",
             "Rating",
-            "Ratings x1000" if book_property != constants.PROP_READ_DURATION else "",
+            "Ratings x1000" if is_duration else "",
             "Folder",
             "Quotes",
             "Pages",
             "Quotes / pages",
-            "Finished" if book_property != constants.PROP_READ_DURATION else "",
-            "Added" if book_property != constants.PROP_READ_DURATION else "",
+            "Finished" if is_duration else "",
+            "Added" if is_duration else "",
         ]
         # keep only non-empty headers and keep track of indexes
         indexes = [i for i, h in enumerate(headers) if h]

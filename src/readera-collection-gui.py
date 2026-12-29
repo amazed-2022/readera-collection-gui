@@ -642,6 +642,9 @@ class MainWindow(QMainWindow):
     # FUNCTION: clear
     #=================================================
     def clear(self):
+        # stop running timers and reset the quote printing state
+        self.quote_manager.reset_state()
+
         current = self.output_stack.currentWidget()
 
         if current is self.text_output:

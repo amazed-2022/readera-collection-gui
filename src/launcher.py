@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tkinter as tk
 
+from book_collection import BookCollection
+from markdown_export import export_to_markdown
 from tkinter import filedialog, messagebox, ttk
 
 #=================================================
@@ -60,6 +62,33 @@ def choose_app() -> str | None:
             os.chdir(folder)
             update_folder_label()
 
+    def export_quotes() -> None:
+        collection = BookCollection()
+        error = collection.build_the_collection()
+        if error:
+            messagebox.showerror("The Collection", f"Could not load the books:\n{error}", parent=root)
+            return
+
+        target = filedialog.askdirectory(
+            parent=root,
+            title="Where to save the Markdown files?"
+        )
+        # empty if canceled
+        if not target:
+            return
+
+        try:
+            folder, books, quotes = export_to_markdown(collection.books, target)
+        except OSError as os_error:
+            messagebox.showerror("The Collection", f"Could not save the files:\n{os_error}", parent=root)
+            return
+
+        if books:
+            message = f"{books} books, {quotes} quotes exported to:\n{folder}"
+        else:
+            message = "There are no quotes to export."
+        messagebox.showinfo("The Collection", message, parent=root)
+
     frame = ttk.Frame(root, padding=30)
     frame.pack()
 
@@ -84,6 +113,11 @@ def choose_app() -> str | None:
         text="Choose the folder of docs_1.json...",
         command=browse
     ).grid(row=3, column=0, columnspan=len(APPS), ipadx=10, ipady=4)
+    ttk.Button(
+        frame,
+        text="Export quotes to Markdown...",
+        command=export_quotes
+    ).grid(row=4, column=0, columnspan=len(APPS), pady=(8, 0), ipadx=10, ipady=4)
     update_folder_label()
 
     # center the window

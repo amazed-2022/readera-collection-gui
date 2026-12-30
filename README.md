@@ -89,7 +89,7 @@ For the best experience with any of the available tools, the following should be
 - After finishing a book, it should be **marked as "Have read"** in the ReadEra app
 - Books should include an **Author** in the _About Document_ page within the ReadEra app
   
-  <img width="511" height="193" alt="kép" src="https://github.com/user-attachments/assets/d945ae8d-08a1-4ea7-acf7-fc10dbcbf1fc" />
+  <img width="511" height="193" alt="Author field in ReadEra" src="https://github.com/user-attachments/assets/d945ae8d-08a1-4ea7-acf7-fc10dbcbf1fc" />
 - Books should include a text-based **Review** in the _About Document_ page, containing the following data **separated by semicolons**:  
   `publish year`;`rating`;`ratings count`;
 
@@ -117,7 +117,7 @@ Designed for quick, distraction-free usage.
 - Some features are left for the curious to discover, so feel free to click around 🥚
 
 <p align="center">
-<img width="640" alt="image" src="https://github.com/user-attachments/assets/87347e15-7461-47ae-9fc0-6dc86c05d4c4" />
+<img width="640" alt="mini-gui window" src="https://github.com/user-attachments/assets/87347e15-7461-47ae-9fc0-6dc86c05d4c4" />
 </p>
 
 
@@ -133,7 +133,7 @@ Designed for full exploration and analysis.
 - Display book lists (all books, reading now, finished, read duration), sortable by column
 
 <p align="center">
-<img width="800" alt="kép" src="https://github.com/user-attachments/assets/7eaa9cef-f822-4603-b012-b60aa07a4d90" />
+<img width="800" alt="Full GUI window" src="https://github.com/user-attachments/assets/7eaa9cef-f822-4603-b012-b60aa07a4d90" />
 </p>
 
 

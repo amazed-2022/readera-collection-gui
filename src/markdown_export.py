@@ -41,7 +41,6 @@ def format_book(book: Book) -> str:
     Build the content of one Markdown file.
     """
     parts = [
-        f"# {escape_markdown(book.title)}",
         f"**Author:** {escape_markdown(book.author)}  \n"
         f"**Folder:** {escape_markdown(book.folder)}"
     ]

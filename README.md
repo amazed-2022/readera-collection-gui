@@ -50,7 +50,7 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 3. **Extract the `.bak` file into a folder**  
    (`docs_1.json` is required, `colls.json` is needed for folders; other files can be deleted)
 
-**Just want to try it?** Use the two `json` files from the [`sample`](sample) folder instead of your own backup.
+**Just want to try it?** Use the two `json` files from the [`sample`](src/sample) folder instead of your own backup.
 
 ### 2. Start the app
 Choose **one** of the two options below.

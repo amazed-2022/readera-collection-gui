@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 
 #### Fixed
 - Prevent crash on missing author, read time or modified time
+- Load all books when the backup is split into several files (`docs_2.json`, etc.)
 - Several small bug fixes
 
 #### Breaking Changes

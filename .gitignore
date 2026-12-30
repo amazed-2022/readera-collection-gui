@@ -1,5 +1,6 @@
 *.json
-!sample/*.json
+!src/sample/*.json
+.idea/
 /src/__pycache__
 src/constants_local.py
 src/__build.txt

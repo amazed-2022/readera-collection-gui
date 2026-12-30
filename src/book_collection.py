@@ -2,6 +2,7 @@
 # IMPORT
 #=================================================
 import json
+import os
 import random
 import re
 
@@ -137,9 +138,13 @@ class BookCollection:
         self.authors_with_quotes = []
         self.folders = {}
 
-        # open and read the JSON files
         try:
             data = self._load_json("docs_1.json")
+            # larger backups may continue in docs_2.json, docs_3.json, etc.
+            number = 2
+            while os.path.exists(f"docs_{number}.json"):
+                data += self._load_json(f"docs_{number}.json")
+                number += 1
         except (FileNotFoundError, json.JSONDecodeError) as error:
             return error
 

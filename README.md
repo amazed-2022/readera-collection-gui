@@ -48,7 +48,8 @@ If you enjoy using it, please consider supporting the developers by purchasing t
 1. **Create a backup file** in the ReadEra app (Settings → Backup & Restore)
 2. **Transfer backup file to your PC** (Google Drive, Gmail, etc.)
 3. **Extract the `.bak` file into a folder**  
-   (`docs_1.json` is required, keep `docs_2.json`, etc. too if there are any; `colls.json` is needed for folders; other files can be deleted)
+   (it is a ZIP file: rename it to `.zip`, or open it with a tool like 7-Zip)  
+   `docs_1.json` is required, keep `docs_2.json`, etc. too if there are any. `colls.json` is needed for folders. Other files can be deleted.
 
 **Just want to try it?** Use the two `json` files from the [`sample`](src/sample) folder instead of your own backup.
 

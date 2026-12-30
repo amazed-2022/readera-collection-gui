@@ -62,7 +62,7 @@ Choose **one** of the two options below.
    (not needed if the `.exe` is in the same folder)
 3. **Select** _mini-gui_ or _Full GUI_, or export your quotes to Markdown
 
-<img width="357" alt="Launcher window" src="https://github.com/user-attachments/assets/9c720f96-3178-42d6-8273-0dddd60c8f4c" />
+<img width="357" alt="Launcher window" src="https://github.com/user-attachments/assets/0e13672d-76ec-4960-89d2-6c47621ccc11" />
 
 
 Windows may show a warning because the file is not signed. Click _More info → Run anyway_ to start it.  

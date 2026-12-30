@@ -21,7 +21,7 @@ An unofficial Python tool for loading and exploring books and quotations from Re
 <hr>
 
 <p>
-  <strong>Current version:</strong> v3.0.0<br>
+  <strong>Current version:</strong> v3.1.0<br>
   <strong>License:</strong> GNU GPL v3.0<br>
   <strong>Author:</strong> amazed<br>
   <strong>Version history:</strong> <a href="CHANGELOG.md">CHANGELOG</a>
@@ -60,7 +60,7 @@ Choose **one** of the two options below.
 1. **Download** `readera-collection.exe` from the [latest release](../../releases/latest)
 2. **Run it** and choose the folder of `docs_1.json`  
    (not needed if the `.exe` is in the same folder)
-3. **Select** _mini-gui_ or _Full GUI_
+3. **Select** _mini-gui_ or _Full GUI_, or export your quotes to Markdown
 
 <img width="357" alt="Launcher window" src="https://github.com/user-attachments/assets/9c720f96-3178-42d6-8273-0dddd60c8f4c" />
 
@@ -75,7 +75,7 @@ The `.exe` uses the default settings and does not include the command line versi
    (not needed with `launcher.py`, where you can choose the folder)
 4. **Customize settings** (optional): copy `constants.py` to `constants_local.py` and edit the copy
 5. **Run one of the following:**
-    - `launcher.py` (start window to choose a GUI)
+    - `launcher.py` (start window to choose a GUI or export quotes)
     - `mini-gui.py` (lightweight Tkinter version)
     - `readera-collection-gui.py` (full version)
     - `collection-cli.py` (command line version, Windows only)
@@ -136,6 +136,13 @@ Designed for full exploration and analysis.
 <p align="center">
 <img width="800" alt="Full GUI window" src="https://github.com/user-attachments/assets/7eaa9cef-f822-4603-b012-b60aa07a4d90" />
 </p>
+
+
+## Markdown export
+Save your quotes as Markdown files, e.g. for Obsidian or Joplin.
+- Click _Export quotes to Markdown..._ in the launcher and choose where to save them
+- Creates one file per book, with author, folder and page numbers
+- Every export goes into a new folder, so earlier exports are never overwritten
 
 
 ## License

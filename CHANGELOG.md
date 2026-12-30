@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.1.0] – 2026-12
+#### Added
+- Export quotes to Markdown from the launcher, one file per book (e.g. for Obsidian or Joplin)
+
+---
 
 ## [3.0.0] – 2026-12
 #### Added
